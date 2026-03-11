@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatRail - Indian Railway Booking Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header with Tricolor -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="ashoka-chakra">🛞</div>
+                <div class="logo-text">
+                    <h1>BharatRail</h1>
+                    <p>Indian Railway Booking Portal</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#">Home</a>
+                <a href="#">Trains</a>
+                <a href="#">Holidays</a>
+                <a href="#">Food on Track</a>
+                <a href="#">IRCTC eWallet</a>
+                <a href="#" class="login-btn">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">भारत की यात्रा, भारत की रेल</h1>
+            <p class="hero-subtitle">Book train tickets across India with ease • Check PNR Status • Order Food on Track
+            </p>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <div class="tab-container">
+                    <div class="tab active" data-tab="book">Book Ticket</div>
+                    <div class="tab" data-tab="pnr">PNR Status</div>
+                    <div class="tab" data-tab="schedule">Train Schedule</div>
+                    <div class="tab" data-tab="cancel">Cancel Ticket</div>
+                </div>
+
+                <div class="search-fields">
+                    <div class="field-group">
+                        <label>From</label>
+                        <input type="text" placeholder="Enter station" value="New Delhi" id="fromStation"
+                            class="station-input" autocomplete="off">
+                        <div class="suggestions" id="fromSuggestions"></div>
+                    </div>
+                    <div class="swap-btn">
+                        <button onclick="swapStations()">⇄</button>
+                    </div>
+                    <div class="field-group">
+                        <label>To</label>
+                        <input type="text" placeholder="Enter station" value="Mumbai" id="toStation"
+                            class="station-input" autocomplete="off">
+                        <div class="suggestions" id="toSuggestions"></div>
+                    </div>
+                    <div class="field-group">
+                        <label>Journey Date</label>
+                        <input type="date" id="journeyDate">
+                    </div>
+                    <div class="field-group">
+                        <label>Class</label>
+                        <select id="travelClass">
+                            <option>All Classes</option>
+                            <option>AC First Class (1A)</option>
+                            <option>AC 2 Tier (2A)</option>
+                            <option>AC 3 Tier (3A)</option>
+                            <option>Sleeper (SL)</option>
+                            <option>Second Sitting (2S)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="search-btn" onclick="searchTrains()">Search Trains</button>
+                <div class="loading" id="loading"></div>
+            </div>
+        </section>
+
+        <!-- Quick Links -->
+        <section class="quick-links">
+            <div class="quick-link-card" data-quick="booking">
+                <div class="quick-icon">🚂</div>
+                <h3>Book Ticket</h3>
+                <p>Instant e-ticket booking</p>
+            </div>
+            <div class="quick-link-card" data-quick="food">
+                <div class="quick-icon">🍽️</div>
+                <h3>Food on Track</h3>
+                <p>Order food in train</p>
+            </div>
+            <div class="quick-link-card" data-quick="hotels">
+                <div class="quick-icon">🏨</div>
+                <h3>Hotels & Lodging</h3>
+                <p>Book stay near stations</p>
+            </div>
+            <div class="quick-link-card" data-quick="tours">
+                <div class="quick-icon">🧳</div>
+                <h3>Tour Packages</h3>
+                <p>Bharat Darshan special</p>
+            </div>
+            <div class="quick-link-card" data-quick="seat">
+                <div class="quick-icon">💺</div>
+                <h3>Check Seat Map</h3>
+                <p>View coach layout</p>
+            </div>
+        </section>
+
+        <!-- Train List Section -->
+        <section class="train-list">
+            <h2 class="section-title">Popular Trains Today</h2>
+            <div id="trainListContainer"></div>
+        </section>
+
+        <!-- PNR Status Section -->
+        <section class="pnr-section">
+            <h2 class="pnr-title">Check PNR Status</h2>
+            <div class="pnr-input-group">
+                <input type="text" class="pnr-input" placeholder="Enter 10-digit PNR Number" id="pnrInput"
+                    maxlength="10">
+                <button class="pnr-submit" onclick="checkPNR()">Check Status</button>
+            </div>
+            <div id="pnrResult" style="display: none;"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About BharatRail</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">PNR Status</a></li>
+                    <li><a href="#">Train Schedule</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Refund Rules</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">IRCTC eWallet</a></li>
+                    <li><a href="#">Retiring Rooms</a></li>
+                    <li><a href="#">Rail Drishti</a></li>
+                    <li><a href="#">Vikalp Scheme</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>📞 139 (Railway Enquiry)</li>
+                    <li>📧 support@bharatrail.co.in</li>
+                    <li>📍 New Delhi, India</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 BharatRail - Indian Railway Booking Portal. All rights reserved.</p>
+            <p>This is a conceptual design inspired by Indian Railways</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
